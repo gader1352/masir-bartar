@@ -4,7 +4,6 @@ package com.masirbartar.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -92,7 +91,7 @@ fun MasirBartarApp() {
                         OutlinedTextField(
                             value = phone,
                             onValueChange = { phone = it },
-                            label = { Text("شماره موبایل (اجباری)") },
+                            label = { Text("شماره موبایل") },
                             modifier = Modifier.fillMaxWidth()
                         )
 
@@ -142,7 +141,7 @@ fun MasirBartarApp() {
                                 ) {
                                     "لطفاً همه اطلاعات را تکمیل کنید."
                                 } else {
-                                    "فرم آماده است؛ اتصال سامانه ثبت‌نام در مرحله بعد انجام می‌شود."
+                                    "فرم آماده است؛ اتصال ثبت‌نام در مرحله بعد انجام می‌شود."
                                 }
                             } else {
                                 "سامانه ورود در مرحله بعد فعال می‌شود."
@@ -153,7 +152,9 @@ fun MasirBartarApp() {
                             containerColor = Navy
                         )
                     ) {
-                        Text(if (registerMode) "ثبت درخواست عضویت" else "ورود")
+                        Text(
+                            if (registerMode) "ثبت درخواست عضویت" else "ورود"
+                        )
                     }
 
                     TextButton(
@@ -170,11 +171,7 @@ fun MasirBartarApp() {
                     }
 
                     if (message.isNotBlank()) {
-                        Text(
-                            message,
-                            color = Navy,
-                            fontSize = 13.sp
-                        )
+                        Text(message, color = Navy, fontSize = 13.sp)
                     }
                 }
             }
@@ -196,9 +193,7 @@ fun ChoiceRow(
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         options.forEach { option ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(
                     selected = selected == option,
                     onClick = { onSelect(option) }
